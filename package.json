@@ -1,6 +1,28 @@
 {
   "name": "decentralized-marketplace-escrow",
   "version": "1.0.0",
+  "description": "Solidity ETH escrow marketplace with on-chain dispute arbitration, a vanilla JS frontend, and a 22-test Hardhat suite.",
+  "license": "MIT",
+  "author": "Main-66",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Main-66/decentralized-marketplace.git"
+  },
+  "homepage": "https://github.com/Main-66/decentralized-marketplace#readme",
+  "bugs": {
+    "url": "https://github.com/Main-66/decentralized-marketplace/issues"
+  },
+  "keywords": [
+    "solidity",
+    "ethereum",
+    "escrow",
+    "marketplace",
+    "hardhat",
+    "smart-contracts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "compile": "npx hardhat compile",
     "test": "npx hardhat test",

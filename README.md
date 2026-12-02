@@ -1,5 +1,8 @@
 # Decentralized Marketplace (ETH Escrow + Arbitration)
 
+[![Tests](https://github.com/Main-66/decentralized-marketplace/actions/workflows/test.yml/badge.svg)](https://github.com/Main-66/decentralized-marketplace/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Solidity `Marketplace` contract implementing a peer-to-peer second-hand marketplace with an on-chain
 escrow state machine, a neutral arbitrator for disputes, CEI ordering, custom errors, and a mutex
 reentrancy lock.
