@@ -13,12 +13,28 @@ web3/
 │   └── test/
 │       └── ReentrantAttacker.sol # Malicious contract used by the reentrancy test
 ├── scripts/deploy.js
+├── scripts/deploy-local.js       # Deploy to a local Hardhat node (arbitrator = Account #1)
 ├── test/Marketplace.test.js      # 22 scenarios (baseline + edge cases + events)
+├── index.html                    # Single-page frontend (ethers.js v6 + MetaMask)
 ├── hardhat.config.js
 └── package.json
 ```
 
 ## State machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> LISTED: listItem(price, descriptionHash)
+    LISTED --> IN_ESCROW: buyItem() + exact ETH
+    LISTED --> CANCELLED: cancelListing() by seller
+    IN_ESCROW --> COMPLETED: confirmReceipt() -> ETH to seller
+    IN_ESCROW --> DISPUTED: openDispute() by buyer/seller
+    DISPUTED --> COMPLETED: resolveDispute(true) -> ETH to seller
+    DISPUTED --> REFUNDED: resolveDispute(false) -> ETH to buyer
+    COMPLETED --> [*]
+    REFUNDED --> [*]
+    CANCELLED --> [*]
+```
 
 ```
 LISTED --buyItem(value == price)--> IN_ESCROW --confirmReceipt()--> COMPLETED (ETH -> seller)
@@ -49,9 +65,26 @@ npm install
 npx hardhat compile
 npx hardhat test
 npx hardhat run scripts/deploy.js --network localhost   # needs `npx hardhat node` running
+npx hardhat run scripts/deploy-local.js --network localhost
 ```
 
 Deployment picks the arbitrator from `ARBITRATOR_ADDRESS`, falling back to the second signer.
+
+### Frontend
+
+`index.html` is pre-filled with the default local Hardhat deployment address
+(`0x5FbDB2315678afecb367f032d93F642f64180aa3`) and the deploy-time ABI, so it works
+out of the box after `deploy-local.js`. Serve it over HTTP (MetaMask will not inject into
+`file://` pages):
+
+```bash
+python -m http.server 8000     # then open http://localhost:8000/index.html
+# or
+npx serve .
+```
+
+Local account roles: Account #0 (`0xf39F...2266`) = Seller, Account #1 (`0x7099...79C8`) =
+Arbitrator, Account #2 (`0x3C44...93BC`) = Buyer.
 
 ## Known trade-offs (v1 scope)
 
